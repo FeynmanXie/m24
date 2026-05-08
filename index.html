@@ -11,9 +11,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Inter:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&amp;family=Inter:wght@400;600;700;800&amp;display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" type="image/png" href="./assets/martin-42-icon.png" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -21,10 +22,13 @@
 
     <header class="site-header">
       <a class="brand" href="#home" aria-label="回到首页">
-        <span class="brand-mark">M42</span>
-        <span>Martin's Birthday Archive</span>
+        <span class="brand-mark">
+          <img src="./assets/martin-42-icon.png" alt="" />
+        </span>
+        <span>Martin 42 岁生日档案</span>
       </a>
       <nav aria-label="页面导航">
+        <a href="#life-clock">人生时钟</a>
         <a href="#archive">博客时间轴</a>
         <a href="#message">生日留言</a>
         <a href="#source">资料来源</a>
@@ -36,8 +40,8 @@
         <div class="hero-copy">
           <p class="eyebrow">1984.05.09 - 2026.05.09</p>
           <h1>给父亲 Martin 的 42 岁生日时间胶囊</h1>
-          <p class="hero-text">
-            一个艺术人员、写作者、技术实践者，也是一位把规则、自由和信任写进家庭故事里的父亲。
+          <p class="hero-text" id="heroDateLine">
+            一个艺术实践者、写作者、技术实践者，也是一位把规则、自由和信任写进家庭故事里的父亲。
             今天是 2026 年 5 月 8 日，生日就在明天，网页先替祝福抵达。
           </p>
           <div class="hero-actions">
@@ -48,7 +52,8 @@
 
         <div class="hero-orbit" aria-label="42 岁生日信息卡">
           <div class="age-card tilt-card">
-            <span class="small-label">Tomorrow</span>
+            <img class="age-card-icon" src="./assets/martin-42-icon.png" alt="" />
+            <span class="small-label" id="ageMoment">明天</span>
             <strong>42</strong>
             <span>岁生日</span>
           </div>
@@ -60,10 +65,48 @@
         </div>
       </section>
 
+      <section class="life-clock-section" id="life-clock" aria-label="人生时钟">
+        <div class="section-heading">
+          <p class="eyebrow">人生时钟</p>
+          <h2>你人生中的第几个时刻</h2>
+          <p>
+            从 1984 年 5 月 9 日开始实时计算：第几个月、第几个小时、第几分钟、第几秒，
+            让时间不是抽象数字，而是正在发光的生命坐标。
+          </p>
+        </div>
+        <div class="life-grid" id="lifeClock">
+          <article>
+            <span>第</span>
+            <strong data-life-value="months">0</strong>
+            <small>个月</small>
+          </article>
+          <article>
+            <span>第</span>
+            <strong data-life-value="days">0</strong>
+            <small>天</small>
+          </article>
+          <article>
+            <span>第</span>
+            <strong data-life-value="hours">0</strong>
+            <small>小时</small>
+          </article>
+          <article>
+            <span>第</span>
+            <strong data-life-value="minutes">0</strong>
+            <small>分钟</small>
+          </article>
+          <article>
+            <span>第</span>
+            <strong data-life-value="seconds">0</strong>
+            <small>秒</small>
+          </article>
+        </div>
+      </section>
+
       <section class="countdown-panel" aria-label="生日倒计时">
         <div>
-          <span class="small-label">Birthday countdown</span>
-          <h2>距离 2026 年 5 月 9 日还有</h2>
+          <span class="small-label">生日倒计时</span>
+          <h2 id="countdownTitle">距离 2026 年 5 月 9 日还有</h2>
         </div>
         <div class="countdown" id="countdown">
           <div><strong>0</strong><span>天</span></div>
@@ -86,18 +129,18 @@
         </article>
         <article>
           <span>03</span>
-          <h2>把父亲做成动词</h2>
+          <h2>把父亲写成行动</h2>
           <p>认真观察、及时修补、温柔沟通，把边界变成共同成长的起点。</p>
         </article>
       </section>
 
       <section class="archive-section" id="archive">
         <div class="section-heading">
-          <p class="eyebrow">Public blog crawl</p>
+          <p class="eyebrow">博客摘记</p>
           <h2>博客时间轴</h2>
           <p>
-            根据公开网页与搜索索引整理：在 2025-08-09 到 2026-05-08 的生日周期里，
-            当前可确认命中的文章为 2025-09-08 的家庭故事。下方也保留了已发现的 2025 年公开文章作为背景星图。
+            选取 2025 年 5 月 9 日到 2026 年 5 月 8 日这一年里的公开文章，
+            看见他如何把技术实践、家庭故事和思考方式写进同一条时间线。
           </p>
         </div>
 
@@ -107,11 +150,11 @@
       <section class="featured-story">
         <div class="story-stage tilt-card">
           <div class="scene-grid"></div>
-          <div class="story-label">Latest confirmed in range</div>
+          <div class="story-label">周期内故事</div>
           <h2>从“攻防”到“信任”</h2>
           <p>
             这篇 2025 年 9 月 8 日的文章最适合放进生日页：它表面写家庭数字安全，
-            内核却是父子之间的理解、边界与成长。为了安全和纪念氛围，页面只呈现温和摘要，不展示可操作命令细节。
+            内核却是父子之间的理解、边界与成长。页面把重点放在对话本身，留下温和而清晰的纪念摘要。
           </p>
         </div>
         <div class="quote-stack">
@@ -132,7 +175,7 @@
 
       <section class="message-section" id="message">
         <div class="birthday-card tilt-card">
-          <p class="eyebrow">For Dad</p>
+          <p class="eyebrow">给爸爸</p>
           <h2>生日快乐，Martin</h2>
           <p>
             愿 42 岁的你继续保有艺术家的敏感、工程师的耐心、写作者的清醒，
@@ -173,8 +216,8 @@
     </main>
 
     <footer>
-      <span>Built as a birthday microsite.</span>
-      <span>All blog references are public summaries.</span>
+      <span>为 42 岁生日制作。</span>
+      <span>愿每一段文字都被温柔记住。</span>
     </footer>
 
     <script src="./script.js"></script>
