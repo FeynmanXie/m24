@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="献给 1984 年 5 月 9 日出生的 Martin 的 42 岁生日纪念网页。"
+    />
+    <title>Martin 42 | 生日时间胶囊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="回到首页">
+        <span class="brand-mark">M42</span>
+        <span>Martin's Birthday Archive</span>
+      </a>
+      <nav aria-label="页面导航">
+        <a href="#archive">博客时间轴</a>
+        <a href="#message">生日留言</a>
+        <a href="#source">资料来源</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">1984.05.09 - 2026.05.09</p>
+          <h1>给父亲 Martin 的 42 岁生日时间胶囊</h1>
+          <p class="hero-text">
+            一个艺术人员、写作者、技术实践者，也是一位把规则、自由和信任写进家庭故事里的父亲。
+            今天是 2026 年 5 月 8 日，生日就在明天，网页先替祝福抵达。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#archive">打开时间轴</a>
+            <button class="ghost-action" id="shuffleMood" type="button">切换光影</button>
+          </div>
+        </div>
+
+        <div class="hero-orbit" aria-label="42 岁生日信息卡">
+          <div class="age-card tilt-card">
+            <span class="small-label">Tomorrow</span>
+            <strong>42</strong>
+            <span>岁生日</span>
+          </div>
+          <div class="orbit-ring ring-one"></div>
+          <div class="orbit-ring ring-two"></div>
+          <div class="floating-note note-one">艺术</div>
+          <div class="floating-note note-two">博客</div>
+          <div class="floating-note note-three">家庭</div>
+        </div>
+      </section>
+
+      <section class="countdown-panel" aria-label="生日倒计时">
+        <div>
+          <span class="small-label">Birthday countdown</span>
+          <h2>距离 2026 年 5 月 9 日还有</h2>
+        </div>
+        <div class="countdown" id="countdown">
+          <div><strong>0</strong><span>天</span></div>
+          <div><strong>0</strong><span>时</span></div>
+          <div><strong>0</strong><span>分</span></div>
+          <div><strong>0</strong><span>秒</span></div>
+        </div>
+      </section>
+
+      <section class="studio-strip" aria-label="艺术身份剪影">
+        <article>
+          <span>01</span>
+          <h2>用博客收集思想</h2>
+          <p>公开文章里既有 AI 工具复盘，也有家庭故事，像一组正在生长的创作手稿。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>把技术写成叙事</h2>
+          <p>不是冷冰冰的术语堆叠，而是把系统、责任和生活放进同一张画布。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>把父亲做成动词</h2>
+          <p>认真观察、及时修补、温柔沟通，把边界变成共同成长的起点。</p>
+        </article>
+      </section>
+
+      <section class="archive-section" id="archive">
+        <div class="section-heading">
+          <p class="eyebrow">Public blog crawl</p>
+          <h2>博客时间轴</h2>
+          <p>
+            根据公开网页与搜索索引整理：在 2025-08-09 到 2026-05-08 的生日周期里，
+            当前可确认命中的文章为 2025-09-08 的家庭故事。下方也保留了已发现的 2025 年公开文章作为背景星图。
+          </p>
+        </div>
+
+        <div class="timeline" id="timeline" aria-live="polite"></div>
+      </section>
+
+      <section class="featured-story">
+        <div class="story-stage tilt-card">
+          <div class="scene-grid"></div>
+          <div class="story-label">Latest confirmed in range</div>
+          <h2>从“攻防”到“信任”</h2>
+          <p>
+            这篇 2025 年 9 月 8 日的文章最适合放进生日页：它表面写家庭数字安全，
+            内核却是父子之间的理解、边界与成长。为了安全和纪念氛围，页面只呈现温和摘要，不展示可操作命令细节。
+          </p>
+        </div>
+        <div class="quote-stack">
+          <button class="quote-card active" type="button" data-quote="0">
+            <span>主题一</span>
+            规则不是墙，而是一起商量出来的路标。
+          </button>
+          <button class="quote-card" type="button" data-quote="1">
+            <span>主题二</span>
+            技术能力值得被看见，也需要被引向更好的方向。
+          </button>
+          <button class="quote-card" type="button" data-quote="2">
+            <span>主题三</span>
+            真正想守护的不是设备，而是彼此之间的信任。
+          </button>
+        </div>
+      </section>
+
+      <section class="message-section" id="message">
+        <div class="birthday-card tilt-card">
+          <p class="eyebrow">For Dad</p>
+          <h2>生日快乐，Martin</h2>
+          <p>
+            愿 42 岁的你继续保有艺术家的敏感、工程师的耐心、写作者的清醒，
+            也继续在每一次家庭对话里，把爱说得更具体。
+          </p>
+          <div class="signature">来自爱你的孩子 · 2026.05.08</div>
+        </div>
+      </section>
+
+      <section class="source-section" id="source">
+        <h2>资料来源</h2>
+        <ul>
+          <li>
+            <a href="https://blog.bruxelles-ai.ac.cn/" target="_blank" rel="noreferrer">
+              Martin 博客首页
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://blog.bruxelles-ai.ac.cn/2025/09/08/2025-09-08-family-redblue-v2/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              2025-09-08 家庭故事文章
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://blog.bruxelles-ai.ac.cn/2025/07/25/2025-07-25-chatgpt-agent-productivity/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              2025-07-25 ChatGPT 生产力复盘文章
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>Built as a birthday microsite.</span>
+      <span>All blog references are public summaries.</span>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
